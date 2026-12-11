@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — NoteFlow Class Notes Organizer</title>
+  <!-- Links your existing modular CSS (base.css, layout.css, components.css, responsive.css) -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1E293B; font-size: 16px;">
+
+  <!-- Same Sticky Top Navbar as index.php and dashboard.php -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.php" class="logo-link">
+        <img src="assets/images/logo.svg" alt="NoteFlow Logo" height="42">
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.php">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="login.php">Log In</a></li>
+          <li><a href="signup.php" class="btn btn-primary">Sign Up Free</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container (exact same width, padding, and gaps as every other page) -->
+  <main class="container">
+
+    <!-- Hero Banner (matches index.php hero border-radius, gradient, and padding) -->
+    <section class="hero">
+      <span class="badge badge-accent">About This Project</span>
+      <p style="color: #1E293B; font-size: 36px; font-family: 'Segoe UI', sans-serif; margin-bottom: 14px;">
+        <strong>Built to Keep Student Notes Organized</strong>
+      </p>
+      <p style="color: #64748B; font-size: 18px; font-style: normal;">
+        <strong>NoteFlow</strong> is a lightweight academic workspace where university students group lecture notes by subject, tag exam topics, and search everything in seconds.
+      </p>
+      <a href="signup.php" class="btn btn-primary">Create Your Free Account</a>
+      <a href="index.php" class="btn btn-outline" style="margin-left: 10px;">Back to Home</a>
+    </section>
+
+    <!-- 3-Column Card Grid (exact same border, border-radius, padding, and 20px gap) -->
+    <section class="grid-3" style="margin-bottom: 28px;">
+      <div class="card">
+        <p style="color: #4F46E5; font-size: 18px; margin-bottom: 8px;">
+          <strong>1. The Problem We Solve</strong>
+        </p>
+        <p style="color: #64748B; font-size: 15px;">
+          Students often lose track of scattered notebooks and unorganized text files right before midterms and finals.
+        </p>
+      </div>
+
+      <div class="card">
+        <p style="color: #10B981; font-size: 18px; margin-bottom: 8px;">
+          <strong>2. How NoteFlow Works</strong>
+        </p>
+        <p style="color: #64748B; font-size: 15px;">
+          Create a folder for each course code, label notes as <strong style="color: #1E293B;">Lecture</strong>, <strong style="color: #1E293B;">Lab</strong>, or <strong style="color: #1E293B;">Exam Prep</strong>, and filter anytime.
+        </p>
+      </div>
+
+      <div class="card">
+        <p style="color: #4F46E5; font-size: 18px; margin-bottom: 8px;">
+          <strong>3. Technology Stack</strong>
+        </p>
+        <p style="color: #64748B; font-size: 15px; font-style: italic;">
+          Built using semantic HTML, modular CSS, JavaScript validation, PHP sessions, and an embedded SQLite database.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- Video Walkthrough Section -->
+<div class="card" style="margin-bottom: 28px;">
+  <p style="color: #1E293B; font-size: 20px; margin-bottom: 8px;">
+    <strong>Watch How NoteFlow Works</strong>
+  </p>
+  <p style="color: #64748B; font-size: 15px; margin-bottom: 16px;">
+    A quick walkthrough showing how to organize subjects, write notes, and search courses.
+  </p>
+
+  <video controls preload="metadata" width="100%" style="border-radius: 10px; border: 1px solid #E2E8F0; max-height: 480px; background-color: #1E293B;">
+  <source src="video.php" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+</div>
+
+    <!-- Full-Width Summary Card (matches dashboard.php card styling) -->
+    <div class="card">
+      <p style="color: #1E293B; font-size: 20px; margin-bottom: 10px;">
+        <strong>Ready to Start Organizing Your Courses?</strong>
+      </p>
+      <p style="color: #64748B; font-size: 16px; margin-bottom: 16px;">
+        Sign up for a free student account or open your dashboard to add your current semester subjects.
+      </p>
+      <p style="font-size: 15px;">
+        <a href="dashboard.php" style="color: #4F46E5;"><strong>Go to Dashboard &rarr;</strong></a>
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Same Navy Footer as every other page -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 NoteFlow — Student Class Notes Organizer. Built with PHP, SQLite, HTML &amp; Modular CSS.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
