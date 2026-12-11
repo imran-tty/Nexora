@@ -1,7 +1,7 @@
 # Web Programming Final Project Submission
 ## Project: NoteFlow — Notes Organizer
 * **NoteFlow README:** [README.md](noteflow-notes-organizer/README.md)
-* **Walkthrough Video:** [noteflow-notes-organizer/assets/video/noteflow-ai.mp4](noteflow-notes-organizer/assets/video/noteflow-ai.mp4)
+* **Walkthrough Video:** [noteflow-notes-organizer/assets/videos/noteflow-ai.mp4](noteflow-notes-organizer/assets/videos/noteflow-ai.mp4)
 ### NoteFlow Documentation
 * **[Project Proposal](noteflow-notes-organizer/docs/proposal.md)** — Problem statement, target audience, and similar/dissimilar platform comparison.
 * **[Technical Documentation](noteflow-notes-organizer/docs/technical-docs.md)** — System architecture, Entity-Relationship (ER) diagram, table specifications, and security model.
