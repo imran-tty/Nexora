@@ -1,0 +1,45 @@
+/* base.css: Brand colors extracted from logo.svg, typography, and resets */
+:root {
+  --color-primary: #4F46E5;       /* Logo Indigo */
+  --color-primary-dark: #3730A3;  /* Darker Indigo for hover */
+  --color-navy: #1E293B;          /* Logo Dark Navy */
+  --color-accent: #10B981;        /* Logo Emerald Green */
+  --color-danger: #EF4444;        /* Red for delete/errors */
+  --color-bg: #F8FAFC;            /* Light slate background */
+  --color-surface: #FFFFFF;       /* Card background */
+  --color-border: #E2E8F0;        /* Subtle border */
+  --color-text: #1E293B;          /* Main readable text */
+  --color-muted: #64748B;         /* Secondary text */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4 {
+  color: var(--color-navy);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
