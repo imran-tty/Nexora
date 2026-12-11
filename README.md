@@ -1,5 +1,5 @@
 # Web Programming Final Project Submission
-## Project: NoteFlow — Notes Organizer
+## Project: NoteFlow — Notes Organizer - Uzma Yakub
 * **NoteFlow README:** [README.md](noteflow-notes-organizer/README.md)
 * **NoteFlow Walkthrough Video:** [noteflow-notes-organizer/assets/videos/noteflow-ai.mp4](noteflow-notes-organizer/assets/videos/noteflow-ai.mp4)
 ### NoteFlow Documentation
