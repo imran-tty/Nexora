@@ -1,10 +1,13 @@
 <?php
 require_once 'config/database.php';
 require_once 'includes/auth.php';
+require_once 'includes/upload_helper.php';
 requireLogin();
+ensureNotesAttachmentColumn($pdo);
 
 $userId = $_SESSION['user_id'];
 $message = '';
+$error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     if ($_POST['action'] === 'add_subject') {
@@ -23,9 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $tag = trim($_POST['tag'] ?? 'Lecture');
         $content = trim($_POST['content'] ?? '');
 
-        if ($subjectId > 0 && $title !== '' && $content !== '') {
-            $stmt = $pdo->prepare('INSERT INTO notes (user_id, subject_id, title, tag, content) VALUES (?, ?, ?, ?, ?)');
-            $stmt->execute([$userId, $subjectId, $title, $tag, $content]);
+        $uploadResult = handleNoteFileUpload($_FILES['attachment'] ?? [], $userId);
+        if ($uploadResult['error'] !== null) {
+            $error = $uploadResult['error'];
+        } elseif ($subjectId > 0 && $title !== '' && $content !== '') {
+            $stmt = $pdo->prepare('INSERT INTO notes (user_id, subject_id, title, tag, content, attachment_path) VALUES (?, ?, ?, ?, ?, ?)');
+            $stmt->execute([$userId, $subjectId, $title, $tag, $content, $uploadResult['path']]);
             $message = 'Note saved successfully!';
         }
     }
@@ -33,6 +39,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
 if (isset($_GET['delete_note'])) {
     $noteId = (int)$_GET['delete_note'];
+    $fileStmt = $pdo->prepare('SELECT attachment_path FROM notes WHERE id = ? AND user_id = ?');
+    $fileStmt->execute([$noteId, $userId]);
+    $row = $fileStmt->fetch();
+    if ($row) {
+        deleteNoteAttachmentFile($row['attachment_path']);
+    }
+
     $stmt = $pdo->prepare('DELETE FROM notes WHERE id = ? AND user_id = ?');
     $stmt->execute([$noteId, $userId]);
     header('Location: dashboard.php?msg=Note+deleted');
@@ -41,6 +54,13 @@ if (isset($_GET['delete_note'])) {
 
 if (isset($_GET['delete_subject'])) {
     $subId = (int)$_GET['delete_subject'];
+    // Clean up all attachment files belonging to notes in this subject before deleting
+    $filesStmt = $pdo->prepare('SELECT attachment_path FROM notes WHERE subject_id = ? AND user_id = ?');
+    $filesStmt->execute([$subId, $userId]);
+    foreach ($filesStmt->fetchAll() as $row) {
+        deleteNoteAttachmentFile($row['attachment_path']);
+    }
+
     $stmt = $pdo->prepare('DELETE FROM subjects WHERE id = ? AND user_id = ?');
     $stmt->execute([$subId, $userId]);
     header('Location: dashboard.php?msg=Subject+deleted');
@@ -103,6 +123,12 @@ require_once 'includes/header.php';
   <div class="alert alert-success"><?= htmlspecialchars($message) ?></div>
 <?php endif; ?>
 
+<?php if ($error): ?>
+  <div class="alert alert-danger" style="background-color: #FEE2E2; color: #991B1B; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px;">
+    <?= htmlspecialchars($error) ?>
+  </div>
+<?php endif; ?>
+
 <div class="dashboard-layout">
   <aside class="card">
     <h3 style="margin-bottom: 12px;">My Subjects</h3>
@@ -141,7 +167,7 @@ require_once 'includes/header.php';
   <div>
     <div class="card" style="margin-bottom: 24px;">
       <h3 style="margin-bottom: 14px;">Write a New Class Note</h3>
-      <form method="POST" action="dashboard.php" class="needs-validation" novalidate>
+      <form method="POST" action="dashboard.php" enctype="multipart/form-data" class="needs-validation" novalidate>
         <input type="hidden" name="action" value="add_note">
         <div class="grid-2">
           <div class="form-group">
@@ -170,6 +196,10 @@ require_once 'includes/header.php';
           <label for="content">Note Content</label>
           <textarea id="content" name="content" rows="4" class="form-control" placeholder="Write your key takeaways here..." required></textarea>
         </div>
+        <div class="form-group">
+          <label for="attachment">Attach Study File <small style="color: var(--color-muted);">(Optional — PDF, DOC, DOCX, TXT, PNG, JPG up to 5 MB)</small></label>
+          <input type="file" id="attachment" name="attachment" class="form-control note-file-input" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg">
+        </div>
         <button type="submit" class="btn btn-primary">Save Note</button>
       </form>
     </div>
@@ -189,9 +219,16 @@ require_once 'includes/header.php';
                 <span class="badge badge-accent"><?= htmlspecialchars($note['tag']) ?></span>
               </div>
               <h4 style="margin-bottom: 8px;"><?= htmlspecialchars($note['title']) ?></h4>
-              <p style="color: var(--color-muted); font-size: 14px; white-space: pre-line; margin-bottom: 16px;">
+              <p style="color: var(--color-muted); font-size: 14px; white-space: pre-line; margin-bottom: 12px;">
                 <?= htmlspecialchars($note['content']) ?>
               </p>
+              <?php if (!empty($note['attachment_path'])): ?>
+                <div style="margin-bottom: 14px;">
+                  <a href="<?= htmlspecialchars($note['attachment_path']) ?>" target="_blank" class="btn btn-outline" style="padding: 4px 10px; font-size: 12px;">
+                    &#128206; View Attachment (<?= strtoupper(htmlspecialchars(pathinfo($note['attachment_path'], PATHINFO_EXTENSION))) ?>)
+                  </a>
+                </div>
+              <?php endif; ?>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-border); padding-top: 12px;">
               <small style="color: var(--color-muted);">Updated: <?= htmlspecialchars($note['updated_at']) ?></small>
