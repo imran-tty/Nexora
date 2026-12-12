@@ -1,7 +1,23 @@
-// main.js: Client-side form validation, file checks, and delete confirmations
+// main.js: Client-side validation, file checks, delete confirmations, and per-user Dark Mode toggle
 
 document.addEventListener('DOMContentLoaded', function () {
-  // 1. Delete confirmation prompt
+  // 1. Per-user Dark Mode toggle (persisted to SQLite via toggle_theme.php)
+  const darkToggleBtn = document.getElementById('darkModeToggle');
+  if (darkToggleBtn) {
+    darkToggleBtn.addEventListener('click', function () {
+      const isDark = document.body.classList.toggle('dark-mode');
+      darkToggleBtn.innerHTML = isDark ? '&#9728; Light' : '&#9790; Dark';
+
+      fetch('toggle_theme.php', {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      }).catch(function (err) {
+        console.error('Failed to save dark mode preference:', err);
+      });
+    });
+  }
+
+  // 2. Delete confirmation prompt
   document.querySelectorAll('.confirm-delete').forEach(function (btn) {
     btn.addEventListener('click', function (event) {
       if (!confirm('Are you sure you want to delete this item?')) {
@@ -10,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // 2. Client-side file type & size check (max 5 MB)
+  // 3. Client-side file type & size check (max 5 MB)
   const allowedExtensions = ['pdf', 'doc', 'docx', 'txt', 'png', 'jpg', 'jpeg'];
   const maxBytes = 5 * 1024 * 1024;
 
@@ -33,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // 3. Required field check on forms
+  // 4. Required field check on forms
   document.querySelectorAll('.needs-validation').forEach(function (form) {
     form.addEventListener('submit', function (event) {
       let isValid = true;
