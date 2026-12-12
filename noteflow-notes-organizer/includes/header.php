@@ -8,7 +8,6 @@ $isDarkMode = false;
 
 if ($isLoggedIn) {
     if (!isset($_SESSION['dark_mode']) && isset($pdo)) {
-        // Safely ensure column exists and fetch saved user preference
         $cols = $pdo->query("PRAGMA table_info(users)")->fetchAll(PDO::FETCH_ASSOC);
         $hasDarkCol = false;
         foreach ($cols as $col) {
@@ -35,12 +34,15 @@ if ($isLoggedIn) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NoteFlow — Class Notes Organizer</title>
+  <!-- Bootstrap 5 CSS for responsive grid & components -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom NoteFlow modular CSS -->
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body class="<?= $isDarkMode ? 'dark-mode' : '' ?>">
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.php" class="brand" style="display: flex; align-items: center; gap: 10px;">
+      <a href="index.php" class="brand" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
         <img src="assets/images/logo.svg" alt="NoteFlow Logo" style="height: 32px;">
         <span>Note<strong style="color: var(--color-primary);">Flow</strong></span>
       </a>
