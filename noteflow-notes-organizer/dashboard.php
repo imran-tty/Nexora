@@ -203,9 +203,15 @@ require_once 'includes/header.php';
         <button type="submit" class="btn btn-primary">Save Note</button>
       </form>
     </div>
-
-    <h3 style="margin-bottom: 14px;">Saved Notes (<?= count($notes) ?>)</h3>
-    <?php if (empty($notes)): ?>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+  <h3>Saved Notes (<?= count($notes) ?>)</h3>
+  <?php if (!empty($notes)): ?>
+    <a href="export_notes.php?subject_id=<?= $selectedSubject ?>&search=<?= urlencode($search) ?>" class="btn btn-outline" style="padding: 6px 12px; font-size: 13px;">
+      &#11015; Export CSV
+    </a>
+  <?php endif; ?>
+</div>
+<?php if (empty($notes)): ?>
       <div class="card" style="text-align: center; color: var(--color-muted);">
         <p>No notes found yet. Use the form above to write your first note!</p>
       </div>
