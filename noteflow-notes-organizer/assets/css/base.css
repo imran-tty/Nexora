@@ -1,15 +1,14 @@
-/* base.css: Brand colors extracted from logo.svg, typography, and resets */
+/* base.css: Brand variables, resets, and typography */
 :root {
-  --color-primary: #4F46E5;       /* Logo Indigo */
-  --color-primary-dark: #3730A3;  /* Darker Indigo for hover */
-  --color-navy: #1E293B;          /* Logo Dark Navy */
-  --color-accent: #10B981;        /* Logo Emerald Green */
-  --color-danger: #EF4444;        /* Red for delete/errors */
-  --color-bg: #F8FAFC;            /* Light slate background */
-  --color-surface: #FFFFFF;       /* Card background */
-  --color-border: #E2E8F0;        /* Subtle border */
-  --color-text: #1E293B;          /* Main readable text */
-  --color-muted: #64748B;         /* Secondary text */
+  --color-primary: #4F46E5;
+  --color-primary-dark: #3730A3;
+  --color-navy: #1E293B;
+  --color-accent: #10B981;
+  --color-danger: #EF4444;
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-muted: #64748B;
 }
 
 * {
@@ -19,20 +18,11 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background-color: var(--color-bg);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-h1, h2, h3, h4 {
   color: var(--color-navy);
-  font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 a {
@@ -40,6 +30,38 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
+/* Per-User Dark Mode Theme Overrides */
+body.dark-mode {
+  --color-bg: #0F172A;
+  --color-surface: #1E293B;
+  --color-navy: #F1F5F9;
+  --color-border: #334155;
+  --color-muted: #94A3B8;
+  --color-primary: #818CF8;
+  --color-primary-dark: #6366F1;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .card {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-navy);
+}
+
+body.dark-mode .form-control,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #0F172A;
+  color: #F1F5F9;
+  border-color: #334155;
+}
+
+body.dark-mode .btn-outline {
+  color: #F1F5F9;
+  border-color: #475569;
+}
+
+body.dark-mode .btn-outline:hover {
+  background-color: #334155;
 }
