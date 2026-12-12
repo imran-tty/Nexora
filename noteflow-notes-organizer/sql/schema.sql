@@ -25,19 +25,19 @@ CREATE TABLE IF NOT EXISTS notes (
     title VARCHAR(200) NOT NULL,
     tag VARCHAR(50) DEFAULT 'Lecture',
     content TEXT NOT NULL,
+    attachment_path VARCHAR(255) DEFAULT NULL,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
 );
-CREATE TABLE IF NOT EXISTS notes (
+
+CREATE TABLE IF NOT EXISTS study_tasks (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
     subject_id INTEGER NOT NULL,
-    title VARCHAR(200) NOT NULL,
-    tag VARCHAR(50) DEFAULT 'Lecture',
-    content TEXT NOT NULL,
-    attachment_path VARCHAR(255) DEFAULT NULL,
-    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    task_title VARCHAR(200) NOT NULL,
+    due_date DATE DEFAULT NULL,
+    is_completed INTEGER DEFAULT 0,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
 );
