@@ -1,7 +1,6 @@
 # NoteFlow — Class Notes Organizer
 
 A lightweight, full-stack academic workspace built with **PHP 8+**, **SQLite (PDO)**, **HTML5**, **Modular CSS3**, and **Vanilla JavaScript** so university students can organize lecture notes by course subject, classify entries with academic tags, and retrieve study materials in seconds.
-
 ---
 
 ## Key Features
@@ -70,7 +69,6 @@ noteflow-project/
     ├── technical-docs.md    # Architecture, ER diagram, table specs & security
     └── user-guide.md        # Step-by-step user manual & FAQ
 ```
-
 ---
 
 ## Quick Start (Run Locally in VS Code — No XAMPP Required)
@@ -88,7 +86,6 @@ noteflow-project/
 ### Demo Account (Pre-Loaded Data)
 - **Email:** `demo@student.edu`
 - **Password:** `password`
-
 ---
 
 ## Deploying to Render (Free Tier)
@@ -96,10 +93,10 @@ noteflow-project/
 1. Push the `noteflow-project` repository (including the root `Dockerfile`) to **GitHub**.
 2. On [Render](https://render.com), select **New + → Web Service** and connect your GitHub repository.
 3. Render automatically detects `Dockerfile` (PHP 8.2 + Apache + `pdo_sqlite`). Choose the **Free** plan and click **Deploy Web Service**.
-
 ---
 
 ## Documentation
-- **[Project Proposal](noteflow-notes-organizer/docs/proposal.md)** — Problem statement, target audience, and similar/dissimilar platform comparison.
-- **[Technical Documentation](noteflow-notes-organizer/docs/technical-docs.md)** — System architecture, Entity-Relationship (ER) diagram, table specifications, and security model.
-- **[User Guide](noteflow-notes-organizer/docs/user-guide.md)** — Page-by-page instructions and FAQ.
+- **[Project Proposal](docs/proposal.md)** — Problem statement, target audience, and similar/dissimilar platform comparison.
+- **[Technical Documentation](docs/technical-docs.md)** — System architecture, Entity-Relationship (ER) diagram, table specifications, and security model.
+- **[User Guide](docs/user-guide.md)** — Page-by-page instructions and FAQ.
+- **[Software Requirements Specification](docs/NoteFlow_SRS.docx)** — Functional and non-functional requirements document.
