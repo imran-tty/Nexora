@@ -2,39 +2,40 @@
 
 ## 1. System Architecture Overview
 NoteFlow follows a classic three-tier web architecture built for lightweight portability:
-* **Presentation Layer (Frontend):** Semantic HTML5, modular CSS3 (`styles.css` importing `base.css`, `layout.css`, `components.css`, and `responsive.css`), and vanilla JavaScript (`assets/js/main.js`) for client-side form validation and delete confirmations.
-* **Application Layer (Backend):** Procedural/modular PHP 8+ using PHP Data Objects (PDO) for database abstraction and `$_SESSION` superglobals for user authentication and route protection (`includes/auth.php`).
-* **Data Layer (Database):** Embedded relational **SQLite 3** (`database/notes_app.sqlite`), automatically initialized from `sql/schema.sql` upon first connection. (The SQL syntax is also compatible with MySQL/MariaDB.)
-
+* **Presentation Layer (Frontend):** HTML5 (`about.html` and PHP-rendered views), Bootstrap 5 CSS, custom modular CSS (`assets/css/styles.css` importing `base.css`, `layout.css`, `components.css`, and `responsive.css`), and Vanilla JavaScript (`assets/js/main.js`).
+* **Application Layer (Backend):** PHP 8+ with `$_SESSION` authentication, `password_hash()` / `password_verify()`, and PDO (`pdo_sqlite`) prepared statements.
+* **Data Layer (Database):** mbedded SQLite database (`database/notes_app.sqlite`) initialized from `sql/schema.sql`, plus `uploads/notes/` for validated note attachments and `assets/videos/noteflow.mp4` streamed through `video.php`.
 ---
 
 ## 2. Database Schema & Entity-Relationship (ER) Diagram
-
-### Entity-Relationship Diagram (ASCII / dbdiagram.io Structure)
 ```text
-+-----------------------+       1:N       +-----------------------+
-|         users         |---------------->|       subjects        |
-+-----------------------+                 +-----------------------+
-| PK id (INTEGER)       |                 | PK id (INTEGER)       |
-|    full_name (VARCHAR)|                 | FK user_id (INTEGER)  |
-|    email (VARCHAR, UQ)|                 |    name (VARCHAR)     |
-|    password_hash      |                 |    course_code        |
-|    role (VARCHAR)     |                 |    created_at         |
-|    bio (TEXT)         |                 +-----------------------+
-|    created_at         |                             |
-+-----------------------+                             | 1:N
-            |                                         v
-            |             1:N             +-----------------------+
-            +---------------------------->|         notes         |
-                                          +-----------------------+
-                                          | PK id (INTEGER)       |
-                                          | FK user_id (INTEGER)  |
-                                          | FK subject_id (INT)   |
-                                          |    title (VARCHAR)    |
-                                          |    tag (VARCHAR)      |
-                                          |    content (TEXT)     |
-                                          |    updated_at         |
-                                          +-----------------------+
++--------------------+         1 : N         +--------------------+
+|       users        |-------------------->|      subjects      |
++--------------------+                     +--------------------+
+| PK id              |                     | PK id              |
+|    full_name       |                     | FK user_id         |
+|    email           |                     |    name            |
+|    password_hash   |                     |    course_code     |
+|    role            |                     |    created_at      |
+|    bio             |                     +--------------------+
+|    dark_mode       |                        |            |
+|    created_at      |                        | 1 : N      | 1 : N
++--------------------+                        v            v
+          |                     +--------------------+  +--------------------+
+          |         1 : N         |       notes        |  |    study_tasks     |
+          +-------------------->|                    |  |                    |
+          |                     +--------------------+  +--------------------+
+          |                     | PK id              |  | PK id              |
+          |         1 : N         | FK user_id         |  | FK user_id         |
+          +-------------------->| FK subject_id      |  | FK subject_id      |
+                                |    title           |  |    task_title      |
+                                |    tag             |  |    due_date        |
+                                |    content         |  |    is_completed    |
+                                |    attachment_path |  +--------------------+
+                                |    updated_at      |
+                                +--------------------+
+
+
 ```
 
 ### Table Specifications
@@ -73,25 +74,22 @@ Stores individual lecture/lab notes linked to both a user and a subject.
 | `content` | `TEXT` | `NOT NULL` | Full body text of the note |
 | `updated_at` | `DATETIME` | `DEFAULT CURRENT_TIMESTAMP` | Last modified timestamp |
 
----
-
-## 3. Security & Authorization Implementation
-* **Password Hashing:** Plain-text passwords are never stored. `signup.php` and `settings.php` use `password_hash($password, PASSWORD_DEFAULT)`, and `login.php` verifies via `password_verify()`.
-* **SQL Injection Prevention:** Every database query uses PDO prepared statements (`$pdo->prepare(...)` with `?` parameter binding).
-* **Cross-Site Scripting (XSS) Protection:** All user-generated output rendered in HTML is escaped via `htmlspecialchars()`.
-* **Row-Level Authorization:** All `SELECT`, `UPDATE`, and `DELETE` queries on `subjects` and `notes` enforce `WHERE user_id = ?` using `$_SESSION['user_id']` so users cannot access or alter another student's records.
 
 ---
 
-## 4. Step-by-Step Setup & Installation Guide
-### Option A: Running via VS Code Built-in PHP Server (Recommended — Zero Config)
-1. Ensure PHP 8.0+ (with `pdo_sqlite` enabled) is installed on your machine.
-2. Open the `noteflow-project` folder in **Visual Studio Code**.
-3. Open the integrated terminal (`Ctrl + ~` or **Terminal → New Terminal**).
-4. Start the local PHP development server:
-   ```bash
-   php -S localhost:8000
-   ```
-   *(Windows XAMPP fallback if `php` is not in PATH: `C:\xampp\php\php.exe -S localhost:8000`)*
-5. Open your web browser and navigate to `http://localhost:8000`.
-6. `config/database.php` automatically creates `database/notes_app.sqlite` and executes `sql/schema.sql`.
+## 3. Setup Steps (Run Locally Without XAMPP)
+* Open the project folder in VS Code (or your code editor).
+* Open the terminal and start PHP's built-in server:
+
+Bash
+php -S localhost:8000
+* Open http://localhost:8000 in your browser. On first run, config/database.php creates database/notes_app.sqlite and loads sql/schema.sql automatically (and ensures attachment_path and dark_mode columns are present).
+* Log in with the demo account (demo@student.edu / password) or create a new account on signup.php.
+
+## 4. Key Security & Feature Implementation Details
+* Prepared Statements: Queries use $pdo->prepare(...) with ? placeholders and pass values to $stmt->execute([...]), keeping user input out of raw SQL strings.
+* Password Hashing: signup.php hashes passwords with password_hash($password, PASSWORD_DEFAULT), and login.php / settings.php verify them with password_verify(...).
+* Upload Validation: includes/upload_helper.php checks file upload errors, enforces a 5 MB size cap, verifies both file extension and MIME type (finfo_file), generates a random filename in uploads/notes/, and removes files with unlink() when notes or subjects are deleted.
+* Ajax & Video Streaming: api/delete_note.php handles fetch() note deletion with ownership checks and returns JSON; video.php handles HTTP Range requests with 206 Partial Content so users can scrub noteflow.mp4 in about.html.
+
+  
