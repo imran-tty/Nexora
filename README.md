@@ -1,7 +1,7 @@
 # Web Programming Final Project Submission
 ## Project: NoteFlow — Notes Organizer - Uzma Yakub
 * **NoteFlow README:** [README.md](noteflow-notes-organizer/README.md)
-* * **NoteFlow SRS:** [NoteFlow_SRS.docx](noteflow-notes-organizer/NoteFlow_SRS.docx) | [View Online SRS](https://shorturl.at/DPpdF) *(Middle-click or Ctrl+Click to open in a new tab)*
+* **NoteFlow SRS:** [NoteFlow_SRS.docx](noteflow-notes-organizer/NoteFlow_SRS.docx) | [View Online SRS](https://shorturl.at/DPpdF) *(Middle-click or Ctrl+Click to open in a new tab)*
 * **NoteFlow Walkthrough Video:** [noteflow-notes-organizer/assets/videos/noteflow-ai.mp4](noteflow-notes-organizer/assets/videos/noteflow-ai.mp4) , Drive Link: https://shorturl.at/zNFjZ
 * 
 ### NoteFlow Documentation
