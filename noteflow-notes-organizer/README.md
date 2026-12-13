@@ -102,7 +102,7 @@ noteflow-project/
 ---
 
 ## Documentation
-- **[Project Proposal](notesflow-notes-organizer/docs/docs_proposal.md)** — Problem statement, target audience, and similar/dissimilar platform comparison.
-- **[Technical Documentation](notesdlow-notes-organizer/docs/docs_technical-docs.md)** — System architecture, Entity-Relationship (ER) diagram, table specifications, and security model.
-- **[User Guide](notesflow-notes-organizer/docs/docs_user-guide.md)** — Page-by-page instructions and FAQ.
+- **[Project Proposal](noteflow-notes-organizer/docs/docs_proposal.md)** — Problem statement, target audience, and similar/dissimilar platform comparison.
+- **[Technical Documentation](noteflow-notes-organizer/docs/docs_technical-docs.md)** — System architecture, Entity-Relationship (ER) diagram, table specifications, and security model.
+- **[User Guide](noteflow-notes-organizer/docs/docs_user-guide.md)** — Page-by-page instructions and FAQ.
 
