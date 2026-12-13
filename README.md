@@ -4,7 +4,7 @@
 * **NoteFlow SRS:** [NoteFlow_SRS.docx](noteflow-notes-organizer/NoteFlow_SRS.docx) | [View Online SRS](https://shorturl.at/DPpdF) *(Middle-click or Ctrl+Click to open in a new tab)*
 * **NoteFlow Walkthrough Video:** [noteflow-notes-organizer/assets/videos/noteflow-ai.mp4](noteflow-notes-organizer/assets/videos/noteflow-ai.mp4) , Drive Link: https://shorturl.at/zNFjZ
 * 
-* ![NoteFlow Logo](Nexora/noteflow-notes-organizer/assets/images/noteflowlogo.png)
+* ![NoteFlow Logo](noteflow-notes-organizer/assets/images/noteflowlogo.png)
   
 ### NoteFlow Documentation
 * **[Project Proposal](noteflow-notes-organizer/docs/docs_proposal.md)** — Problem statement, target audience, and similar/dissimilar platform comparison.
