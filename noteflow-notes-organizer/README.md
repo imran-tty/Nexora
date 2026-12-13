@@ -5,14 +5,12 @@ A lightweight, full-stack academic workspace built with **PHP 8+**, **SQLite (PD
 ---
 
 ## Key Features
-- **Secure Authentication & Session Control:** Account registration (`signup.php`), login (`login.php`), and logout (`logout.php`) using `password_hash()`, `password_verify()`, and session-protected routes (`includes/auth.php`).
-- **Course & Subject Management:** Create and delete university subjects paired with course codes (e.g., `CSE-301: Web Programming`).
-- **Full Note CRUD Operations:** Create notes, filter by subject or search keyword/tag, edit existing notes (`edit_note.php`), and delete outdated notes with confirmation dialogs.
-- **Academic Topic Tagging:** Categorize notes under `Lecture`, `Lab`, `Exam Prep`, or `Assignment`.
-- **Database Inspector & Study Tasks:** Includes a 4-table relational schema (`users`, `subjects`, `notes`, `study_tasks`) and a built-in `db_viewer.php` table inspector.
-- **Video Walkthrough & About Page:** Hand-coded `about.html` page with an embedded HTML5 `<video>` player backed by HTTP 206 byte-range streaming (`video.php`).
-- **Responsive Modular UI:** Cohesive brand palette derived from `assets/images/logo.svg` (`#4F46E5` Indigo, `#1E293B` Navy, `#10B981` Emerald) split across `base.css`, `layout.css`, `components.css`, and `responsive.css`.
-
+- Authentication & Sessions: Account registration (signup.php), login (login.php), and logout (logout.php) using password_hash(), password_verify(), and session guards (includes/auth.php).
+- Subject Management: Create and delete university subjects paired with course codes (e.g., CSE-301: Web Programming) and filter notes by subject.
+- Full Note CRUD, Search, Pagination, CSV & Ajax Delete: Create notes, search by keyword/tag, paginate results (6 notes per page), edit existing notes (edit_note.php), export notes to CSV (export_notes.php), and delete notes asynchronously via Fetch/Ajax (api/delete_note.php) with a loading spinner.
+- Validated Notes File Uploads: Attach study files (PDF, DOC, DOCX, TXT, PNG, JPG up to 5 MB) via includes/upload_helper.php with client-side and server-side extension, MIME type, and file size validation plus automatic file cleanup.
+- Per-User Dark Mode: Save dark/light mode per user in SQLite (users.dark_mode) via toggle_theme.php and includes/header.php.
+- About Page & HTTP 206 Video Walkthrough: Includes about.html styled to match the application with an embedded HTML5 video player streamed through video.php using HTTP 206 byte ranges for smooth seeking.
 ---
 
 ## How NoteFlow Compares to Existing Platforms
@@ -102,7 +100,6 @@ noteflow-project/
 ---
 
 ## Documentation
-- **[Project Proposal](noteflow-notes-organizer/docs/docs_proposal.md)** — Problem statement, target audience, and similar/dissimilar platform comparison.
-- **[Technical Documentation](noteflow-notes-organizer/docs/docs_technical-docs.md)** — System architecture, Entity-Relationship (ER) diagram, table specifications, and security model.
-- **[User Guide](noteflow-notes-organizer/docs/docs_user-guide.md)** — Page-by-page instructions and FAQ.
-
+- **[Project Proposal](noteflow-notes-organizer/docs/proposal.md)** — Problem statement, target audience, and similar/dissimilar platform comparison.
+- **[Technical Documentation](noteflow-notes-organizer/docs/technical-docs.md)** — System architecture, Entity-Relationship (ER) diagram, table specifications, and security model.
+- **[User Guide](noteflow-notes-organizer/docs/user-guide.md)** — Page-by-page instructions and FAQ.
