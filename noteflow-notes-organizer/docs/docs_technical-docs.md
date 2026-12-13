@@ -79,10 +79,7 @@ Stores individual lecture/lab notes linked to both a user and a subject.
 
 ## 3. Setup Steps (Run Locally Without XAMPP)
 * Open the project folder in VS Code (or your code editor).
-* Open the terminal and start PHP's built-in server:
-
-Bash
-php -S localhost:8000
+* Open the terminal and start PHP's built-in server: php -S localhost:8000
 * Open http://localhost:8000 in your browser. On first run, config/database.php creates database/notes_app.sqlite and loads sql/schema.sql automatically (and ensures attachment_path and dark_mode columns are present).
 * Log in with the demo account (demo@student.edu / password) or create a new account on signup.php.
 
