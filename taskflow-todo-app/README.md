@@ -298,19 +298,16 @@ Save the following 3 screenshots inside `taskflow-todo-app/assets/images/screens
 
 ### 8.1 Main Dashboard & Task Creation View 
 
-![TaskFlow Main Dashboard Screenshot](assets/images/screenshots/01-dashboard-overview.png)
-*
+- ![TaskFlow Main Dashboard Screenshot](assets/images/screenshots/01-dashboard-overview.png)
 *Figure 1: Sticky NoteFlow-consistent navbar, TaskFlow logo, hero banner, live task counters, and quick-add task bar.*
 
 ### 8.2 Multi-Filter & Keyword Search View 
-![TaskFlow Filtered Tasks Screenshot](assets/images/screenshots/02-filters-and-search.png)
-*
+- ![TaskFlow Filtered Tasks Screenshot](assets/images/screenshots/02-filters-and-search.png)
 *Figure 2: Filtering tasks by Active/Completed status, Study/Work/Personal categories, and real-time keyword search.*
 
 ### 8.3 Mobile Responsive View 
 
-![TaskFlow Mobile Responsive Screenshot](assets/images/screenshots/03-mobile-responsive.png)
-*
+- ![TaskFlow Mobile Responsive Screenshot](assets/images/screenshots/03-mobile-responsive.png)
 *Figure 3: Stacked mobile layout preserving NoteFlow spacing, badges, and touch-friendly controls.*
 
 ---
