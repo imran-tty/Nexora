@@ -4,8 +4,6 @@
 [![Parent Brand](https://img.shields.io/badge/Parent_Company-NoteFlow-4F46E5?style=flat-square)](https://github.com/imran-tty/Nexora/tree/main/noteflow-notes-organizer)
 [![Child Product](https://img.shields.io/badge/Child_App-TaskFlow-10B981?style=flat-square)](https://github.com/imran-tty/Nexora/tree/main/taskflow-todo-app)
 [![Stack](https://img.shields.io/badge/Tech_Stack-HTML5_%7C_Modular_CSS3_%7C_Vanilla_JS-1E293B?style=flat-square)](#2-system-architecture)
-[![Storage](https://img.shields.io/badge/Persistence-Browser_LocalStorage-4F46E5?style=flat-square)](#2-system-architecture)
-[![Hosting](https://img.shields.io/badge/Deployment-Netlify_%7C_Vercel_%7C_Cloudflare_Pages-10B981?style=flat-square)](#9-deployment--hosting-guide)
 
 ---
 
