@@ -30,8 +30,6 @@
    - [Directory Structure](#91-directory-structure)
    - [Run Locally in VS Code Terminal](#92-run-locally-in-vs-code-terminal)
    - [Deploy to Netlify, Vercel, or Cloudflare Pages](#93-deploy-to-netlify-vercel-or-cloudflare-pages)
-
----
 ---
 
 ## 1. Introduction & Product Positioning
