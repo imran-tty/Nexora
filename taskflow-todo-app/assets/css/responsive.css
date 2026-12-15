@@ -1,0 +1,20 @@
+/* Responsive Breakpoints matching NoteFlow */
+@media (max-width: 900px) {
+  .grid-3, .grid-2, .stats-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .hero {
+    padding: 24px 20px;
+  }
+}

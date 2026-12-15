@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow by NoteFlow — Daily Task &amp; Todo Manager</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Sticky Top Navbar (Identical to NoteFlow) -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo-link">
+        <img src="assets/images/logo.svg" alt="TaskFlow by NoteFlow Logo" height="44">
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">My Tasks</a></li>
+          <li><a href="#workspace">Workspace</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#ecosystem" class="btn btn-primary">NoteFlow Suite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container (Exact NoteFlow width, spacing & left/right padding) -->
+  <main class="container">
+
+    <!-- Hero Banner (Child Company of NoteFlow + Todo App Positioning) -->
+    <section class="hero">
+      <span class="badge badge-accent">A NoteFlow Company</span>
+      <p style="color: #1E293B; font-size: 36px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin-bottom: 14px;">
+        <strong>Plan, Prioritize &amp; Complete Your Daily Tasks</strong>
+      </p>
+      <p style="color: #64748B; font-size: 18px; margin-bottom: 20px;">
+        <strong style="color: #1E293B;">TaskFlow</strong> is the dedicated task management app by <strong style="color: #1E293B;">NoteFlow</strong>—built to turn your study goals, deadlines, and daily checklists into clear, actionable progress.
+      </p>
+      <a href="#workspace" class="btn btn-primary">Start Adding Tasks</a>
+      <a href="#features" class="btn btn-outline" style="margin-left: 10px;">Explore Features</a>
+    </section>
+
+    <!-- Live Task Counters -->
+    <section class="stats-row" aria-label="Task Overview">
+      <div class="stat-box">
+        <div class="stat-label">Total Tasks</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Active / Pending</div>
+        <div class="stat-value" id="stat-active" style="color: #4F46E5;">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value" id="stat-completed" style="color: #10B981;">0</div>
+      </div>
+    </section>
+
+    <!-- Interactive Todo App Workspace -->
+    <section id="workspace" class="card" style="margin-bottom: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+        <p style="color: #1E293B; font-size: 20px;">
+          <strong>TaskFlow Workspace</strong>
+        </p>
+        <button type="button" id="clear-completed-btn" class="btn btn-outline btn-sm">Clear Completed</button>
+      </div>
+
+      <form id="todo-form" class="form-row">
+        <input type="text" id="todo-title" class="input" placeholder="What do you need to get done?" required>
+        <select id="todo-category" class="select" aria-label="Category">
+          <option value="Study">Study</option>
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+        </select>
+        <select id="todo-priority" class="select" aria-label="Priority">
+          <option value="High">High Priority</option>
+          <option value="Medium" selected>Medium Priority</option>
+          <option value="Low">Low Priority</option>
+        </select>
+        <input type="date" id="todo-date" class="select" aria-label="Due Date">
+        <button type="submit" class="btn btn-primary">+ Add Task</button>
+      </form>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <button type="button" class="btn btn-primary btn-sm" data-status-filter="all">All</button>
+          <button type="button" class="btn btn-outline btn-sm" data-status-filter="active">Active</button>
+          <button type="button" class="btn btn-outline btn-sm" data-status-filter="completed">Completed</button>
+        </div>
+
+        <div class="filter-group">
+          <button type="button" class="btn btn-primary btn-sm" data-category-filter="all">All Categories</button>
+          <button type="button" class="btn btn-outline btn-sm" data-category-filter="Study">Study</button>
+          <button type="button" class="btn btn-outline btn-sm" data-category-filter="Work">Work</button>
+          <button type="button" class="btn btn-outline btn-sm" data-category-filter="Personal">Personal</button>
+        </div>
+
+        <input type="search" id="todo-search" class="select" placeholder="Search tasks..." style="min-width: 200px;">
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+    </section>
+
+    <!-- Core Todo App Feature Cards (Matching NoteFlow 3-Column Grid) -->
+    <section id="features" class="grid-3">
+      <div class="card">
+        <p style="color: #4F46E5; font-size: 18px; margin-bottom: 8px;"><strong>Quick Task Capture</strong></p>
+        <p style="color: #64748B; font-size: 15px;">Add tasks in seconds with priority levels (High, Medium, Low), categories, and target due dates.</p>
+      </div>
+      <div class="card">
+        <p style="color: #10B981; font-size: 18px; margin-bottom: 8px;"><strong>Smart Status &amp; Topic Filters</strong></p>
+        <p style="color: #64748B; font-size: 15px;">Switch between All, Active, and Completed views, filter by category, or search tasks instantly by keyword.</p>
+      </div>
+      <div class="card">
+        <p style="color: #4F46E5; font-size: 18px; margin-bottom: 8px;"><strong>Automatic Browser Sync</strong></p>
+        <p style="color: #64748B; font-size: 15px;">Your checklist automatically saves in your browser so your tasks stay right where you left them.</p>
+      </div>
+    </section>
+
+    <!-- Parent-Child Brand Ecosystem Banner -->
+    <section id="ecosystem" class="ecosystem-bar">
+      <div>
+        <span class="badge badge-primary" style="margin-bottom: 6px;">NoteFlow Product Family</span>
+        <p style="color: #1E293B; font-size: 17px; margin-bottom: 4px;"><strong>Part of the NoteFlow Productivity Suite</strong></p>
+        <p style="color: #64748B; font-size: 14px;">Organize full lecture notes in <strong>NoteFlow</strong> and track your daily action items in <strong>TaskFlow</strong>.</p>
+      </div>
+      <a href="#workspace" class="btn btn-outline">Back to Top &uarr;</a>
+    </section>
+
+  </main>
+
+  <!-- Navy Footer (Identical to NoteFlow) -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 TaskFlow &mdash; A NoteFlow Company. All rights reserved.</p>
+      <p style="color: #94A3B8; font-size: 13px;">TaskFlow by NoteFlow &bull; Productivity Suite</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
