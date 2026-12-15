@@ -8,7 +8,8 @@
 ## Project 2 : TaskFlow — Todo App - Uzma Yakub
 * **TaskFlow README:** [README.md](taskflow-todo-app/README.md)
 
-### NoteFlow Documentation
+### Documentations
+#### NoteFlow Documentation
 * **[Project Proposal](noteflow-notes-organizer/docs/docs_proposal.md)** — Problem statement, target audience, and similar/dissimilar platform comparison.
 * **[Technical Documentation](noteflow-notes-organizer/docs/docs_technical-docs.md)** — System architecture, Entity-Relationship (ER) diagram, table specifications, and security model.
 * **[User Guide](noteflow-notes-organizer/docs/docs_user-guide.md)** — Page-by-page instructions and FAQ.
