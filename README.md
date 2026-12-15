@@ -1,10 +1,10 @@
 # Web Programming Final Project Submission
-## Project: NoteFlow — Notes Organizer - Uzma Yakub
-## Project: TaskFlow — Todo App - Uzma Yakub
+## Project 1: NoteFlow — Notes Organizer - Uzma Yakub
 * **NoteFlow README:** [README.md](noteflow-notes-organizer/README.md)
 * **NoteFlow SRS:** [NoteFlow_SRS.docx](noteflow-notes-organizer/NoteFlow_SRS.docx) | [View Online SRS](https://shorturl.at/DPpdF) *(Middle-click or Ctrl+Click to open in a new tab)*
 * **NoteFlow Walkthrough Video:** [noteflow-notes-organizer/assets/videos/noteflow-ai.mp4](noteflow-notes-organizer/assets/videos/noteflow-ai.mp4)
 * **NoteFlow Walkthrough Video Drive Link:** https://shorturl.at/zNFjZ
+## Project 2 : TaskFlow — Todo App - Uzma Yakub
 * <img src="noteflow-notes-organizer/assets/images/noteflowlogo.png" alt="NoteFlow Logo" width="920" />
 
 ### NoteFlow Documentation
