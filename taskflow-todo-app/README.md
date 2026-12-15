@@ -10,7 +10,7 @@
 ## 1. Introduction & Product Positioning
 
 ### 1.1 Purpose & Scope
-**TaskFlow** is a client-side web task and todo management application built as a dedicated child product under the parent brand **NoteFlow** (`Nexora` ecosystem). While **NoteFlow** serves as the parent platform for full-length lecture notes and academic documents, **TaskFlow** provides a fast, zero-backend daily execution workspace for tracking assignments, work deliverables, and personal checklists.
+**TaskFlow** is a client-side web task and todo management application built as a dedicated child product under the parent brand **NoteFlow**. While **NoteFlow** serves as the parent platform for full-length lecture notes and academic documents, **TaskFlow** provides a fast, zero-backend daily execution workspace for tracking assignments, work deliverables, and personal checklists.
 
 ### 1.2 Brand & UI/UX Consistency with NoteFlow
 TaskFlow strictly inherits NoteFlow's design language:
@@ -18,10 +18,7 @@ TaskFlow strictly inherits NoteFlow's design language:
 * **Typography:** `'Segoe UI', Tahoma, Geneva, Verdana, sans-serif` (`16px` base size, `1.6` line height).
 * **Layout Geometry:** `1140px` centered `.container` with `24px` left/right padding, sticky top navigation bar, 3-column stat/feature grids, and navy brand footer.
 
-### 1.3 Repository & Live Links
-* **GitHub Source Repository:** `https://github.com/imran-tty/Nexora/tree/main/taskflow-todo-app`
-* **Live Deployment (Netlify / Vercel / Cloudflare Pages):** `https://taskflow-noteflow.netlify.app` *(replace with your active deployment URL)*
-
+### 1.3 Live Link: https://taskflow-by-noteflow.netlify.app/
 ---
 
 ## 2. System Architecture
