@@ -272,20 +272,17 @@ END
 
 Save the following 3 screenshots inside `taskflow-todo-app/assets/images/screenshots/` using these exact filenames so they render automatically in this document:
 
-### 8.1 Main Dashboard & Task Creation View (`01-dashboard-overview.png`)
-* **What to Capture:** Full desktop view (`1280x800` or full browser window) showing the sticky navbar with the **TaskFlow by NoteFlow** logo, hero section, the 3 live stat counters (**Total Tasks**, **Active / Pending**, **Completed**), and the **TaskFlow Workspace** input bar with sample tasks.
+### 8.1 Main Dashboard & Task Creation View 
 
 ![TaskFlow Main Dashboard Screenshot](assets/images/screenshots/01-dashboard-overview.png)
 *Figure 1: Sticky NoteFlow-consistent navbar, TaskFlow logo, hero banner, live task counters, and quick-add task bar.*
 
-### 8.2 Multi-Filter & Keyword Search View (`02-filters-and-search.png`)
-* **What to Capture:** Workspace view with an active filter selected (e.g., **Active** or **Study**, or a keyword entered in **Search tasks...**) alongside at least one completed task showing strikethrough styling and priority badges (`High Priority`, `Medium Priority`, `Low Priority`).
+### 8.2 Multi-Filter & Keyword Search View 
 
 ![TaskFlow Filtered Tasks Screenshot](assets/images/screenshots/02-filters-and-search.png)
 *Figure 2: Filtering tasks by Active/Completed status, Study/Work/Personal categories, and real-time keyword search.*
 
-### 8.3 Mobile Responsive View (`03-mobile-responsive.png`)
-* **What to Capture:** Narrow mobile viewport (`390x844` via browser DevTools `F12` -> `Ctrl+Shift+M`) showing how the navbar, stat cards, and task form stack cleanly on mobile screens.
+### 8.3 Mobile Responsive View 
 
 ![TaskFlow Mobile Responsive Screenshot](assets/images/screenshots/03-mobile-responsive.png)
 *Figure 3: Stacked mobile layout (`<= 640px`) preserving NoteFlow spacing, badges, and touch-friendly controls.*
