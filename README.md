@@ -5,8 +5,7 @@
 * **NoteFlow Walkthrough Video:** [noteflow-notes-organizer/assets/videos/noteflow-ai.mp4](noteflow-notes-organizer/assets/videos/noteflow-ai.mp4)
 * **NoteFlow Walkthrough Video Drive Link:** https://shorturl.at/zNFjZ
 * * <img src="noteflow-notes-organizer/assets/images/noteflowlogo.png" alt="NoteFlow Logo" width="920" />
-## Project 2 : TaskFlow — Todo App - Uzma Yakub
-* **TaskFlow README:** [README.md](taskflow-todo-app/README.md)
+## Project 2 : TaskFlow — Todo App - Uzma Yakub [TaskFlow_README.md](taskflow-todo-app/README.md)
 
 ### Documentations
 #### NoteFlow Documentation
