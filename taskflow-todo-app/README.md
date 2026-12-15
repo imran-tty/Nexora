@@ -5,6 +5,20 @@
 [![Child Product](https://img.shields.io/badge/Child_App-TaskFlow-10B981?style=flat-square)](https://github.com/imran-tty/Nexora/tree/main/taskflow-todo-app)
 [![Stack](https://img.shields.io/badge/Tech_Stack-HTML5_%7C_Modular_CSS3_%7C_Vanilla_JS-1E293B?style=flat-square)](#2-system-architecture)
 
+## Table of Contents
+1. [Project Overview & Core Purpose](#1-introduction---core-purpose)
+2. [Similar vs. Dissimilar README.md Research & Architectural Comparison](#2-similar-vs-dissimilar-readmemd-research--architectural-comparison)
+3. [Local E: Drive Project Directory & File Structure](#3-local-e-drive-project-directory--file-structure)
+4. [Complete Flutter Widget Tree Diagram](#4-complete-flutter-widget-tree-diagram)
+5. [Entity Relationship Diagram (ERD) & Data Model Schema](#5-entity-relationship-diagram-erd--data-model-schema)
+6. [System Architecture & State Management Data Flow Diagram](#6-system-architecture--state-management-data-flow-diagram)
+7. [Comprehensive Dart & Flutter Engineering Reference (Basic to Advanced)](#7-comprehensive-dart--flutter-engineering-reference-basic-to-advanced)
+8. [Deep Architectural Comparisons (Versus Tables)](#8-deep-architectural-comparisons-versus-tables)
+9. [Complete File-by-File Code Logic, Implementation & UI Walkthrough](#9-complete-file-by-file-code-logic-implementation--ui-walkthrough)
+10. [Classroom Syllabus Alignment Matrix (All 10 Topics)](#10-classroom-syllabus-alignment-matrix-all-10-topics)
+11. [Setup, Execution & Automated Unit Testing Guide](#11-setup-execution--automated-unit-testing-guide)
+12. [Final Submission Summary & Known Limitations](#12-final-submission-summary--known-limitations)
+
 ---
 
 ## 1. Introduction & Product Positioning
