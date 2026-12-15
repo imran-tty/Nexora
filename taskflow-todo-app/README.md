@@ -305,7 +305,7 @@ Save the following 3 screenshots inside `taskflow-todo-app/assets/images/screens
 
 ### 8.3 Mobile Responsive View 
 
-- ![TaskFlow Mobile Responsive Screenshot](assets/images/screenshots/03-mobile-responsive.png)
+- ![TaskFlow Mobile Responsive Screenshot](assets/images/screenshots/03-mobile-responsive.jpg)
 - *Figure 3: Stacked mobile layout preserving NoteFlow spacing, badges, and touch-friendly controls.*
 
 ---
